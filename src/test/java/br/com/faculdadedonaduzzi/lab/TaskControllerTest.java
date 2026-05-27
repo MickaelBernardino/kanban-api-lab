@@ -1,0 +1,26 @@
+package br.com.faculdadedonaduzzi.lab;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+public class TaskControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    public void testGetAllTasks() throws Exception {
+        // ❌ ERRO INTENCIONAL: chamando "/tarefa" (singular) em vez de "/tarefas" (plural)
+        // Isso vai gerar um HTTP 404 e fazer o CI falhar — Failing Fast em ação!
+        mockMvc.perform(get("/tarefa"))
+               .andExpect(status().isOk());
+    }
+}

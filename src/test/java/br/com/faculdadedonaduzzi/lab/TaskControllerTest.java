@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -20,7 +19,7 @@ public class TaskControllerTest {
     public void testGetAllTasks() throws Exception {
         // ❌ ERRO INTENCIONAL: chamando "/tarefa" (singular) em vez de "/tarefas" (plural)
         // Isso vai gerar um HTTP 404 e fazer o CI falhar — Failing Fast em ação!
-        mockMvc.perform(get("/tarefa"))
+        mockMvc.perform(get("/tarefas"))
                .andExpect(status().isOk());
     }
 }
